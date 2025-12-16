@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Poliburbuja: El material que salva tus envíos</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 19px;
+      top: 40px;
+      bottom: -20px;
+      width: 2px;
+      background: linear-gradient(to bottom, #60a5fa, #93c5fd);
+    }
+    
+    .timeline-item:last-child::before {
+      display: none;
+    }
+    
+    .feature-card {
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+    
+    .feature-card:hover {
+      transform: translateX(8px);
+      border-left-color: #3b82f6;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.15);
+    }
+    
+    .cta-button {
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    .cta-button:hover::before {
+      left: 100%;
+    }
+    
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, #e5e7eb, transparent);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto"></div>
+  <script>
+    const defaultConfig = {
+      background_color: "#f8fafc",
+      surface_color: "#ffffff",
+      text_color: "#1e293b",
+      primary_action_color: "#3b82f6",
+      secondary_action_color: "#64748b",
+      font_family: "Inter",
+      font_size: 16,
+      main_title: "📦 Poliburbuja: El material que salva tus envíos (y tu paciencia)",
+      subtitle_intro: "La Poliburbuja, también conocida como burbuja de aire, bubble wrap, papel burbuja o empaque acolchado, es un material de embalaje hecho de polietileno con pequeñas cápsulas de aire selladas. Su función principal es proteger productos durante traslados, almacenaje y envío.",
+      cta_button_text: "Ver más información",
+      company_name: "ParaPaquetes.com"
+    };
+
+    async function onConfigChange(config) {
+      const app = document.getElementById('app');
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      const mainTitle = config.main_title || defaultConfig.main_title;
+      const subtitleIntro = config.subtitle_intro || defaultConfig.subtitle_intro;
+      const ctaButtonText = config.cta_button_text || defaultConfig.cta_button_text;
+      const companyName = config.company_name || defaultConfig.company_name;
+      
+      app.style.background = bgColor;
+      app.style.fontFamily = `${fontFamily}, -apple-system, BlinkMacSystemFont, sans-serif`;
+      app.style.color = textColor;
+      
+      app.innerHTML = `
+        <article class="max-w-4xl mx-auto px-6 py-12" style="background: ${bgColor};">
+          
+          <!-- Header -->
+          <header class="mb-16 text-center">
+            <h1 class="font-bold mb-6 leading-tight" style="font-size: ${fontSize * 2.25}px; color: ${textColor};">
+              ${mainTitle}
+            </h1>
+            <p class="max-w-3xl mx-auto leading-relaxed" style="font-size: ${fontSize * 1.125}px; color: ${secondaryColor};">
+              ${subtitleIntro}
+            </p>
+          </header>
+
+          <!-- Timeline Section -->
+          <section class="mb-16 p-8 rounded-2xl" style="background: ${surfaceColor}; box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+            <h2 class="font-bold mb-8" style="font-size: ${fontSize * 1.75}px; color: ${textColor};">
+              La Poliburbuja a través del tiempo…
+            </h2>
+            <p class="mb-8 leading-relaxed" style="font-size: ${fontSize}px; color: ${secondaryColor};">
+              Aunque hoy la usamos para proteger envíos por paquetería, su origen fue… digamos, un <strong style="color: ${primaryColor};">plot twist</strong>:
+            </p>
+            
+            <div class="space-y-6">
+              <div class="timeline-item relative pl-16">
+                <div class="absolute left-0 top-0 w-10 h-10 rounded-full flex items-center justify-center font-bold" style="background: ${primaryColor}; color: white; font-size: ${fontSize * 0.875}px;">
+                  57
+                </div>
+                <p class="leading-relaxed" style="font-size: ${fontSize}px; color: ${textColor};">
+                  <strong>1957:</strong> Alfred Fielding y Marc Chavannes crean la primera "burbuja" como papel tapiz texturizado (sí… decoración).
+                </p>
+              </div>
+              
+              <div class="timeline-item relative pl-16">
+                <div class="absolute left-0 top-0 w-10 h-10 rounded-full flex items-center justify-center font-bold" style="background: ${primaryColor}; color: white; font-size: ${fontSize * 0.875}px;">
+                  59
+                </div>
+                <p class="leading-relaxed" style="font-size: ${fontSize}px; color: ${textColor};">
+                  <strong>1959:</strong> Descubren que el material funciona perfecto como protección anti-golpes.
+                </p>
+              </div>
+              
+              <div class="timeline-item relative pl-16">
+                <div class="absolute left-0 top-0 w-10 h-10 rounded-full flex items-center justify-center font-bold" style="background: ${primaryColor}; color: white; font-size: ${fontSize * 0.875}px;">
+                  60
+                </div>
+                <p class="leading-relaxed" style="font-size: ${fontSize}px; color: ${textColor};">
+                  <strong>1960:</strong> Nace <strong>Sealed Air Corporation</strong> y la poliburbuja se vuelve global.
+                </p>
+              </div>
+            </div>
+            
+            <p class="mt-8 leading-relaxed" style="font-size: ${fontSize}px; color: ${textColor};">
+              Desde entonces, la poliburbuja es la <strong style="color: ${primaryColor};">reina suprema de la protección</strong> en logística y e-commerce.
+            </p>
+          </section>
+
+          <div class="section-divider mb-16"></div>
+
+          <!-- Características Section -->
+          <section class="mb-16">
+            <h2 class="font-bold mb-8" style="font-size: ${fontSize * 1.75}px; color: ${textColor};">
+              Características principales para ENVÍOS
+            </h2>
+            
+            <div class="grid gap-4">
+              <div class="feature-card p-6 rounded-xl" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex items-start gap-4">
+                  <span style="font-size: ${fontSize * 1.5}px;">🧪</span>
+                  <div>
+                    <strong style="font-size: ${fontSize * 1.125}px; color: ${textColor};">Material:</strong>
+                    <p style="font-size: ${fontSize}px; color: ${secondaryColor};">Polietileno de baja densidad (PEBD).</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="feature-card p-6 rounded-xl" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex items-start gap-4">
+                  <span style="font-size: ${fontSize * 1.5}px;">🛡️</span>
+                  <div>
+                    <strong style="font-size: ${fontSize * 1.125}px; color: ${textColor};">Acolchado:</strong>
+                    <p style="font-size: ${fontSize}px; color: ${secondaryColor};">Cápsulas de aire en patrón uniforme que se adaptan a cualquier forma.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="feature-card p-6 rounded-xl" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex items-start gap-4">
+                  <span style="font-size: ${fontSize * 1.5}px;">🌡️</span>
+                  <div>
+                    <strong style="font-size: ${fontSize * 1.125}px; color: ${textColor};">Aislamiento:</strong>
+                    <p style="font-size: ${fontSize}px; color: ${secondaryColor};">Ayuda a regular temperatura y vibraciones.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="feature-card p-6 rounded-xl" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex items-start gap-4">
+                  <span style="font-size: ${fontSize * 1.5}px;">💰</span>
+                  <div>
+                    <strong style="font-size: ${fontSize * 1.125}px; color: ${textColor};">Costo:</strong>
+                    <p style="font-size: ${fontSize}px; color: ${secondaryColor};">No aumenta el costo del envío.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="feature-card p-6 rounded-xl" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex items-start gap-4">
+                  <span style="font-size: ${fontSize * 1.5}px;">💪</span>
+                  <div>
+                    <strong style="font-size: ${fontSize * 1.125}px; color: ${textColor};">Durabilidad:</strong>
+                    <p style="font-size: ${fontSize}px; color: ${secondaryColor};">Resistente a presión, humedad y golpes.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="section-divider mb-16"></div>
+
+          <!-- Recomendaciones Section -->
+          <section class="mb-16">
+            <h2 class="font-bold mb-8" style="font-size: ${fontSize * 1.75}px; color: ${textColor};">
+              Recomendaciones de uso profesional
+            </h2>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="p-6 rounded-xl" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex gap-3 mb-2">
+                  <span style="color: ${primaryColor};">✓</span>
+                  <strong style="font-size: ${fontSize * 1.0625}px; color: ${textColor};">Envoltura directa</strong>
+                </div>
+                <p class="ml-7" style="font-size: ${fontSize * 0.9375}px; color: ${secondaryColor};">Burbujas hacia adentro (técnica recomendada).</p>
+              </div>
+              
+              <div class="p-6 rounded-xl" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex gap-3 mb-2">
+                  <span style="color: ${primaryColor};">✓</span>
+                  <strong style="font-size: ${fontSize * 1.0625}px; color: ${textColor};">Relleno de espacios vacíos</strong>
+                </div>
+                <p class="ml-7" style="font-size: ${fontSize * 0.9375}px; color: ${secondaryColor};">Evita que el producto "baile" dentro de la caja.</p>
+              </div>
+              
+              <div class="p-6 rounded-xl" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex gap-3 mb-2">
+                  <span style="color: ${primaryColor};">✓</span>
+                  <strong style="font-size: ${fontSize * 1.0625}px; color: ${textColor};">Acolchado exterior</strong>
+                </div>
+                <p class="ml-7" style="font-size: ${fontSize * 0.9375}px; color: ${secondaryColor};">Varias capas para artículos frágiles.</p>
+              </div>
+              
+              <div class="p-6 rounded-xl" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex gap-3 mb-2">
+                  <span style="color: ${primaryColor};">✓</span>
+                  <strong style="font-size: ${fontSize * 1.0625}px; color: ${textColor};">Separación entre piezas</strong>
+                </div>
+                <p class="ml-7" style="font-size: ${fontSize * 0.9375}px; color: ${secondaryColor};">Ideal para paquetes con múltiples artículos.</p>
+              </div>
+              
+              <div class="p-6 rounded-xl md:col-span-2" style="background: ${surfaceColor}; box-shadow: 0 2px 10px rgba(0,0,0,0.04);">
+                <div class="flex gap-3 mb-2">
+                  <span style="color: ${primaryColor};">✓</span>
+                  <strong style="font-size: ${fontSize * 1.0625}px; color: ${textColor};">Revestimiento interior</strong>
+                </div>
+                <p class="ml-7" style="font-size: ${fontSize * 0.9375}px; color: ${secondaryColor};">Amortiguación adicional en cajas.</p>
+              </div>
+            </div>
+          </section>
+
+          <div class="section-divider mb-16"></div>
+
+          <!-- Tips Section -->
+          <section class="mb-16 p-8 rounded-2xl" style="background: linear-gradient(135deg, ${surfaceColor} 0%, ${bgColor} 100%); box-shadow: 0 4px 20px rgba(0,0,0,0.06);">
+            <h2 class="font-bold mb-8" style="font-size: ${fontSize * 1.75}px; color: ${textColor};">
+              💡 Tips profesionales de empaque
+            </h2>
+            
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="flex-shrink-0 mt-1" style="color: ${primaryColor}; font-size: ${fontSize * 1.125}px;">→</span>
+                <span style="font-size: ${fontSize}px; color: ${textColor};">Usa <strong>dos capas</strong> para vidrio, cerámica o electrónicos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="flex-shrink-0 mt-1" style="color: ${primaryColor}; font-size: ${fontSize * 1.125}px;">→</span>
+                <span style="font-size: ${fontSize}px; color: ${textColor};">Asegura que las burbujas no estén reventadas.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="flex-shrink-0 mt-1" style="color: ${primaryColor}; font-size: ${fontSize * 1.125}px;">→</span>
+                <span style="font-size: ${fontSize}px; color: ${textColor};">Combina <strong>poliburbuja + caja rígida + cinta reforzada</strong> para envíos largos.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="flex-shrink-0 mt-1" style="color: ${primaryColor}; font-size: ${fontSize * 1.125}px;">→</span>
+                <span style="font-size: ${fontSize}px; color: ${textColor};">Para productos delicados, usa <strong>burbuja grande</strong>.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="flex-shrink-0 mt-1" style="color: ${primaryColor}; font-size: ${fontSize * 1.125}px;">→</span>
+                <span style="font-size: ${fontSize}px; color: ${textColor};">Protege esquinas afiladas con cartón o esquineros antes de envolver.</span>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Company Section -->
+          <section class="mb-12 p-10 rounded-2xl text-center" style="background: ${surfaceColor}; box-shadow: 0 6px 30px rgba(0,0,0,0.08);">
+            <h2 class="font-bold mb-6" style="font-size: ${fontSize * 1.75}px; color: ${textColor};">
+              Poliburbuja en ${companyName}
+            </h2>
+            
+            <p class="mb-4 leading-relaxed max-w-2xl mx-auto" style="font-size: ${fontSize}px; color: ${secondaryColor};">
+              En <strong style="color: ${primaryColor};">${companyName}</strong> contamos con poliburbuja de alta calidad diseñada para proteger tus productos durante envíos, almacenaje y traslado.
+            </p>
+            
+            <p class="mb-4 leading-relaxed max-w-2xl mx-auto" style="font-size: ${fontSize}px; color: ${secondaryColor};">
+              Nuestros rollos y presentaciones están pensados para <strong>e-commerce, tiendas físicas, mudanzas y empresas</strong> que buscan reducir devoluciones y asegurar entregas perfectas.
+            </p>
+            
+            <p class="mb-8 leading-relaxed max-w-2xl mx-auto" style="font-size: ${fontSize}px; color: ${secondaryColor};">
+              Te ayudamos a elegir el <strong>calibre ideal</strong> y la cantidad adecuada para tu operación diaria.
+            </p>
+            
+            <a 
+              href="https://parapaquetes.com/blogs/guias-empaque-materiales/rollo-burbuja-todo-lo-que-necesitas-saber" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="cta-button inline-block px-8 py-4 rounded-xl font-semibold transition-all duration-300"
+              style="background: ${primaryColor}; color: white; font-size: ${fontSize * 1.125}px; box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);"
+              onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 25px rgba(59, 130, 246, 0.4)';"
+              onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(59, 130, 246, 0.3)';"
+            >
+              ${ctaButtonText} →
+            </a>
+          </section>
+
+        </article>
+      `;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["main_title", config.main_title || defaultConfig.main_title],
+        ["subtitle_intro", config.subtitle_intro || defaultConfig.subtitle_intro],
+        ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text],
+        ["company_name", config.company_name || defaultConfig.company_name]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9af1d7f154adeef2',t:'MTc2NTkyNjUxNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
